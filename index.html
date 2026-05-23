@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CraigList — Redesigned</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo" data-route="home">
+        <span class="logo-icon">C</span>
+        <span class="logo-text">Craig<span class="logo-accent">List</span></span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#" data-route="home" class="nav-link active">Home</a>
+        <a href="#" data-route="categories" class="nav-link">Categories</a>
+        <a href="#" data-route="favorites" class="nav-link">Favorites</a>
+      </div>
+      <div class="nav-actions">
+        <button class="btn btn-ghost" id="themeToggle" aria-label="Toggle theme">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn btn-primary btn-post" data-route="post">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Post Ad
+        </button>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav Overlay -->
+  <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#" data-route="home" class="mobile-nav-link">Home</a>
+    <a href="#" data-route="categories" class="mobile-nav-link">Categories</a>
+    <a href="#" data-route="favorites" class="mobile-nav-link">Favorites</a>
+    <a href="#" data-route="post" class="mobile-nav-link">Post Ad</a>
+  </div>
+
+  <!-- Main Content -->
+  <main id="app">
+
+    <!-- Home View -->
+    <div class="view" id="homeView">
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+          <h1 class="hero-title">Find <span class="gradient-text">Anything</span><br>In Your Neighborhood</h1>
+          <p class="hero-subtitle">Buy, sell, rent, or trade — the Bay Area's #1 marketplace</p>
+          <div class="search-container">
+            <div class="search-box">
+              <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="heroSearch" class="search-input" placeholder="Search for anything..." autocomplete="off">
+              <select id="heroCategory" class="search-category">
+                <option value="all">All Categories</option>
+                <option value="housing">Housing</option>
+                <option value="forsale">For Sale</option>
+                <option value="jobs">Jobs</option>
+                <option value="services">Services</option>
+                <option value="community">Community</option>
+                <option value="gigs">Gigs</option>
+              </select>
+              <button class="btn btn-search" id="heroSearchBtn">Search</button>
+            </div>
+            <div class="search-suggestions" id="searchSuggestions">
+              <span class="suggestion-label">Trending:</span>
+              <a href="#" class="suggestion-tag" data-query="1 bedroom apartment">1 bedroom apartment</a>
+              <a href="#" class="suggestion-tag" data-query="used bike">used bike</a>
+              <a href="#" class="suggestion-tag" data-query="web developer">web developer</a>
+              <a href="#" class="suggestion-tag" data-query="free stuff">free stuff</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Region Selector -->
+      <section class="region-bar">
+        <div class="container">
+          <span class="region-label">Region:</span>
+          <div class="region-pills">
+            <button class="region-pill active" data-region="sfc">San Francisco</button>
+            <button class="region-pill" data-region="sby">South Bay</button>
+            <button class="region-pill" data-region="eby">East Bay</button>
+            <button class="region-pill" data-region="pen">Peninsula</button>
+            <button class="region-pill" data-region="nby">North Bay</button>
+            <button class="region-pill" data-region="scz">Santa Cruz</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Category Grid -->
+      <section class="categories-section">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">Browse Categories</h2>
+            <a href="#" data-route="categories" class="section-link">View all <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></a>
+          </div>
+          <div class="category-grid" id="categoryGrid"></div>
+        </div>
+      </section>
+
+      <!-- Featured Listings -->
+      <section class="featured-section">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">Featured Listings</h2>
+            <div class="filter-tabs" id="featuredTabs">
+              <button class="filter-tab active" data-filter="all">All</button>
+              <button class="filter-tab" data-filter="housing">Housing</button>
+              <button class="filter-tab" data-filter="forsale">For Sale</button>
+              <button class="filter-tab" data-filter="jobs">Jobs</button>
+            </div>
+          </div>
+          <div class="listing-grid" id="featuredListings"></div>
+          <button class="btn btn-outline btn-load-more" id="loadMoreBtn">Load More Listings</button>
+        </div>
+      </section>
+
+      <!-- Event Calendar -->
+      <section class="events-section">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">Upcoming Events</h2>
+          </div>
+          <div class="events-grid" id="eventsGrid"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Category View -->
+    <div class="view hidden" id="categoryView">
+      <div class="container">
+        <div class="breadcrumb" id="categoryBreadcrumb">
+          <a href="#" data-route="home">Home</a>
+          <span class="breadcrumb-sep">/</span>
+          <span id="categoryBreadcrumbCurrent">Categories</span>
+        </div>
+        <div class="category-detail" id="categoryDetail"></div>
+      </div>
+    </div>
+
+    <!-- Listings View -->
+    <div class="view hidden" id="listingsView">
+      <div class="container">
+        <div class="breadcrumb" id="listingsBreadcrumb">
+          <a href="#" data-route="home">Home</a>
+          <span class="breadcrumb-sep">/</span>
+          <a href="#" data-route="categories" id="listingsBreadcrumbCategory">Categories</a>
+          <span class="breadcrumb-sep">/</span>
+          <span id="listingsBreadcrumbSubcat">Subcategory</span>
+        </div>
+        <div class="listings-header">
+          <h2 class="page-title" id="listingsTitle">Listings</h2>
+          <div class="listings-controls">
+            <div class="sort-control">
+              <label>Sort:</label>
+              <select id="sortSelect" class="sort-select">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+              </select>
+            </div>
+            <div class="view-toggle">
+              <button class="view-toggle-btn active" data-view="grid" id="gridViewBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+              </button>
+              <button class="view-toggle-btn" data-view="list" id="listViewBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="listings-sidebar-layout">
+          <aside class="listings-filter" id="listingsFilter">
+            <h3>Filters</h3>
+            <div class="filter-group">
+              <label>Price Range</label>
+              <div class="price-range">
+                <input type="number" placeholder="Min" id="filterPriceMin" class="price-input">
+                <span>—</span>
+                <input type="number" placeholder="Max" id="filterPriceMax" class="price-input">
+              </div>
+            </div>
+            <div class="filter-group">
+              <label>Posted Within</label>
+              <select id="filterPosted" class="filter-select">
+                <option value="all">Any time</option>
+                <option value="1">Last 24 hours</option>
+                <option value="7">Last 7 days</option>
+                <option value="30">Last 30 days</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label>Has Image</label>
+              <label class="toggle-switch">
+                <input type="checkbox" id="filterImage">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <button class="btn btn-outline btn-filter-apply" id="applyFilters">Apply Filters</button>
+          </aside>
+          <div class="listings-content">
+            <div class="listing-grid" id="listingsGrid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Listing Detail View -->
+    <div class="view hidden" id="detailView">
+      <div class="container">
+        <div class="breadcrumb" id="detailBreadcrumb">
+          <a href="#" data-route="home">Home</a>
+          <span class="breadcrumb-sep">/</span>
+          <a href="#" id="detailBreadcrumbCat">Category</a>
+          <span class="breadcrumb-sep">/</span>
+          <span id="detailBreadcrumbTitle">Listing</span>
+        </div>
+        <div class="detail-layout" id="detailContent"></div>
+      </div>
+    </div>
+
+    <!-- Post Ad View -->
+    <div class="view hidden" id="postView">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="#" data-route="home">Home</a>
+          <span class="breadcrumb-sep">/</span>
+          <span>Post an Ad</span>
+        </div>
+        <div class="post-form-card">
+          <h2 class="page-title">Post a New Listing</h2>
+          <p class="post-subtitle">Fill in the details below to create your listing</p>
+          <form class="post-form" id="postForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="postCategory">Category *</label>
+                <select id="postCategory" class="form-select" required>
+                  <option value="">Select category</option>
+                  <option value="housing">Housing</option>
+                  <option value="forsale">For Sale</option>
+                  <option value="jobs">Jobs</option>
+                  <option value="services">Services</option>
+                  <option value="community">Community</option>
+                  <option value="gigs">Gigs</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="postSubcategory">Subcategory *</label>
+                <select id="postSubcategory" class="form-select" required>
+                  <option value="">Select subcategory</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="postTitle">Title *</label>
+              <input type="text" id="postTitle" class="form-input" placeholder="e.g., Spacious 2BR Apartment in Mission District" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="postPrice">Price</label>
+                <div class="input-prefix-wrap">
+                  <span class="input-prefix">$</span>
+                  <input type="number" id="postPrice" class="form-input has-prefix" placeholder="0.00">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="postLocation">Location</label>
+                <input type="text" id="postLocation" class="form-input" placeholder="e.g., San Francisco, CA">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="postDescription">Description *</label>
+              <textarea id="postDescription" class="form-textarea" rows="6" placeholder="Describe your listing in detail..." required></textarea>
+            </div>
+            <div class="form-group">
+              <label>Images</label>
+              <div class="image-upload-area" id="imageUploadArea">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                <p>Click or drag images here</p>
+                <span class="upload-hint">Up to 24 images, max 5MB each</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="postContact">Contact Method</label>
+              <select id="postContact" class="form-select">
+                <option value="email">Email</option>
+                <option value="phone">Phone</option>
+                <option value="both">Both Email and Phone</option>
+              </select>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-ghost" data-route="home">Cancel</button>
+              <button type="submit" class="btn btn-primary">Publish Listing</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Favorites View -->
+    <div class="view hidden" id="favoritesView">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="#" data-route="home">Home</a>
+          <span class="breadcrumb-sep">/</span>
+          <span>Favorites</span>
+        </div>
+        <div class="favorites-header">
+          <h2 class="page-title">Your Favorites</h2>
+          <p class="page-subtitle" id="favoritesCount">0 saved listings</p>
+        </div>
+        <div class="listing-grid" id="favoritesGrid"></div>
+        <div class="empty-state hidden" id="emptyFavorites">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <h3>No favorites yet</h3>
+          <p>Browse listings and tap the heart icon to save them here</p>
+          <button class="btn btn-primary" data-route="home">Browse Listings</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search Results View -->
+    <div class="view hidden" id="searchView">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="#" data-route="home">Home</a>
+          <span class="breadcrumb-sep">/</span>
+          <span id="searchBreadcrumb">Search Results</span>
+        </div>
+        <div class="search-results-header">
+          <h2 class="page-title" id="searchResultsTitle">Search Results</h2>
+          <p class="page-subtitle" id="searchResultsCount"></p>
+        </div>
+        <div class="listing-grid" id="searchResultsGrid"></div>
+        <div class="empty-state hidden" id="emptySearch">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <h3>No results found</h3>
+          <p>Try adjusting your search terms or browse categories</p>
+          <button class="btn btn-primary" data-route="home">Browse Categories</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Categories</h4>
+          <a href="#" data-category="housing">Housing</a>
+          <a href="#" data-category="forsale">For Sale</a>
+          <a href="#" data-category="jobs">Jobs</a>
+          <a href="#" data-category="services">Services</a>
+          <a href="#" data-category="community">Community</a>
+          <a href="#" data-category="gigs">Gigs</a>
+        </div>
+        <div class="footer-col">
+          <h4>Popular</h4>
+          <a href="#">Apartments</a>
+          <a href="#">Cars & Trucks</a>
+          <a href="#">Jobs</a>
+          <a href="#">Free Stuff</a>
+          <a href="#">Events</a>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <a href="#">Safety Tips</a>
+          <a href="#">Scam Prevention</a>
+          <a href="#">Help & FAQ</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">Privacy Policy</a>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <a href="#">About Us</a>
+          <a href="#">Blog</a>
+          <a href="#">Contact</a>
+          <a href="#">Mobile App</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 CraigList Redesign — MVP Demo. No database.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <span id="toastMessage"></span>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
